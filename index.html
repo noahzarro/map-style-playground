@@ -30,33 +30,47 @@
 
     map.on('load', async () => {
       const size = 32;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
 
       // Wait for the Font Awesome solid webfont to be ready before drawing.
       await document.fonts.load(`900 ${size}px "Font Awesome 6 Free"`);
       await document.fonts.ready;
 
-      // White circle background with a light blue border
-      ctx.beginPath();
-      ctx.arc(size / 2, size / 2, size / 2 - 1.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#9ecbf0';
-      ctx.stroke();
+      function addFontAwesomeIcon(name, glyph, color) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
 
-      // Font Awesome "droplet" glyph (fa-solid fa-droplet, unicode f043)
-      ctx.font = `900 ${size * 0.55}px "Font Awesome 6 Free"`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#2f7bd1';
-      ctx.fillText('\uf043', size / 2, size / 2 + 1);
+        // White circle background with a border tinted to the icon color
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2 - 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = color;
+        ctx.stroke();
 
-      const imageData = ctx.getImageData(0, 0, size, size);
-      map.addImage('drinking-water', imageData);
+        // Font Awesome glyph
+        ctx.font = `900 ${size * 0.55}px "Font Awesome 6 Free"`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = color;
+        ctx.fillText(glyph, size / 2, size / 2 + 1);
+
+        map.addImage(name, ctx.getImageData(0, 0, size, size));
+      }
+
+      // Drinking water (fa-droplet)
+      addFontAwesomeIcon('drinking-water', '\uf043', '#2f7bd1');
+
+      // Public transport stops/stations, one color per mode
+      addFontAwesomeIcon('transit-bus', '\uf207', '#e0641f');        // fa-bus, orange
+      addFontAwesomeIcon('transit-tram', '\ue5b4', '#c0507a');       // fa-train-tram, pink
+      addFontAwesomeIcon('transit-subway', '\uf239', '#8b5fbf');     // fa-train-subway, purple
+      addFontAwesomeIcon('transit-rail', '\uf238', '#4a4a4a');       // fa-train, dark grey
+      addFontAwesomeIcon('transit-ferry', '\uf21a', '#1a7a8a');      // fa-ship, teal
+      addFontAwesomeIcon('transit-funicular', '\uf7da', '#a06a2c');  // fa-cable-car, brown
+      addFontAwesomeIcon('transit-monorail', '\uf238', '#1a8a8a');   // fa-train, teal-green
     });
   </script>
 </body>

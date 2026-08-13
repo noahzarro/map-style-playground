@@ -12,7 +12,9 @@
     {
       "id": "background",
       "type": "background",
-      "paint": { "background-color": "#f5f2ea" }
+      "paint": {
+        "background-color": "#f5f2ea"
+      }
     },
     {
       "id": "landcover-wood",
@@ -20,7 +22,10 @@
       "source": "openmaptiles",
       "source-layer": "landcover",
       "filter": ["==", ["get", "class"], "wood"],
-      "paint": { "fill-color": "#d3e0c8", "fill-opacity": 0.6 }
+      "paint": {
+        "fill-color": "#d3e0c8",
+        "fill-opacity": 0.6
+      }
     },
     {
       "id": "landcover-grass",
@@ -28,28 +33,39 @@
       "source": "openmaptiles",
       "source-layer": "landcover",
       "filter": ["==", ["get", "class"], "grass"],
-      "paint": { "fill-color": "#dde8c7", "fill-opacity": 0.5 }
+      "paint": {
+        "fill-color": "#dde8c7",
+        "fill-opacity": 0.5
+      }
     },
     {
       "id": "park",
       "type": "fill",
       "source": "openmaptiles",
       "source-layer": "park",
-      "paint": { "fill-color": "#cfe3bd", "fill-opacity": 0.6 }
+      "paint": {
+        "fill-color": "#cfe3bd",
+        "fill-opacity": 0.6
+      }
     },
     {
       "id": "water",
       "type": "fill",
       "source": "openmaptiles",
       "source-layer": "water",
-      "paint": { "fill-color": "#a9cbe8" }
+      "paint": {
+        "fill-color": "#a9cbe8"
+      }
     },
     {
       "id": "waterway",
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "waterway",
-      "paint": { "line-color": "#a9cbe8", "line-width": 1.2 }
+      "paint": {
+        "line-color": "#a9cbe8",
+        "line-width": 1.2
+      }
     },
     {
       "id": "building",
@@ -68,7 +84,10 @@
       "source": "openmaptiles",
       "source-layer": "transportation",
       "filter": ["match", ["get", "class"], ["minor", "service", "track"], true, false],
-      "layout": { "line-join": "round", "line-cap": "round" },
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
       "paint": {
         "line-color": "#e4e0d6",
         "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.3, 18, 3]
@@ -80,7 +99,10 @@
       "source": "openmaptiles",
       "source-layer": "transportation",
       "filter": ["match", ["get", "class"], ["secondary", "tertiary"], true, false],
-      "layout": { "line-join": "round", "line-cap": "round" },
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
       "paint": {
         "line-color": "#d9d4c6",
         "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.3, 18, 5]
@@ -92,7 +114,10 @@
       "source": "openmaptiles",
       "source-layer": "transportation",
       "filter": ["match", ["get", "class"], ["primary", "trunk"], true, false],
-      "layout": { "line-join": "round", "line-cap": "round" },
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
       "paint": {
         "line-color": "#cfc9b8",
         "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.4, 18, 7]
@@ -104,7 +129,10 @@
       "source": "openmaptiles",
       "source-layer": "transportation",
       "filter": ["==", ["get", "class"], "motorway"],
-      "layout": { "line-join": "round", "line-cap": "round" },
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
       "paint": {
         "line-color": "#c7c0ac",
         "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 18, 9]
@@ -115,12 +143,15 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all",
+      "filter": [
+        "all",
         ["==", ["get", "class"], "rail"],
         ["match", ["get", "subclass"], ["subway", "light_rail", "tram", "funicular", "monorail"], false, true],
         ["!=", ["get", "brunnel"], "tunnel"]
       ],
-      "layout": { "line-join": "round" },
+      "layout": {
+        "line-join": "round"
+      },
       "paint": {
         "line-color": "#4a4a4a",
         "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 16, 2.5]
@@ -131,12 +162,15 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all",
+      "filter": [
+        "all",
         ["==", ["get", "class"], "rail"],
         ["match", ["get", "subclass"], ["subway", "light_rail", "tram", "funicular", "monorail"], false, true],
         ["==", ["get", "brunnel"], "tunnel"]
       ],
-      "layout": { "line-join": "round" },
+      "layout": {
+        "line-join": "round"
+      },
       "paint": {
         "line-color": "#4a4a4a",
         "line-opacity": 0.45,
@@ -149,7 +183,8 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all",
+      "filter": [
+        "all",
         ["==", ["get", "class"], "rail"],
         ["match", ["get", "subclass"], ["subway", "light_rail", "tram", "funicular", "monorail"], false, true],
         ["!=", ["get", "brunnel"], "tunnel"]
@@ -166,11 +201,10 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all",
-        ["==", ["get", "subclass"], "subway"],
-        ["!=", ["get", "brunnel"], "tunnel"]
-      ],
-      "layout": { "line-join": "round" },
+      "filter": ["all", ["==", ["get", "subclass"], "subway"], ["!=", ["get", "brunnel"], "tunnel"]],
+      "layout": {
+        "line-join": "round"
+      },
       "minzoom": 11,
       "paint": {
         "line-color": "#8b5fbf",
@@ -182,11 +216,10 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all",
-        ["==", ["get", "subclass"], "subway"],
-        ["==", ["get", "brunnel"], "tunnel"]
-      ],
-      "layout": { "line-join": "round" },
+      "filter": ["all", ["==", ["get", "subclass"], "subway"], ["==", ["get", "brunnel"], "tunnel"]],
+      "layout": {
+        "line-join": "round"
+      },
       "minzoom": 11,
       "paint": {
         "line-color": "#8b5fbf",
@@ -200,11 +233,14 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all",
+      "filter": [
+        "all",
         ["match", ["get", "subclass"], ["tram", "light_rail"], true, false],
         ["!=", ["get", "brunnel"], "tunnel"]
       ],
-      "layout": { "line-join": "round" },
+      "layout": {
+        "line-join": "round"
+      },
       "minzoom": 12,
       "paint": {
         "line-color": "#c0507a",
@@ -216,11 +252,14 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all",
+      "filter": [
+        "all",
         ["match", ["get", "subclass"], ["tram", "light_rail"], true, false],
         ["==", ["get", "brunnel"], "tunnel"]
       ],
-      "layout": { "line-join": "round" },
+      "layout": {
+        "line-join": "round"
+      },
       "minzoom": 12,
       "paint": {
         "line-color": "#c0507a",
@@ -234,11 +273,10 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all",
-        ["==", ["get", "subclass"], "funicular"],
-        ["!=", ["get", "brunnel"], "tunnel"]
-      ],
-      "layout": { "line-join": "round" },
+      "filter": ["all", ["==", ["get", "subclass"], "funicular"], ["!=", ["get", "brunnel"], "tunnel"]],
+      "layout": {
+        "line-join": "round"
+      },
       "minzoom": 12,
       "paint": {
         "line-color": "#a06a2c",
@@ -250,11 +288,10 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all",
-        ["==", ["get", "subclass"], "funicular"],
-        ["==", ["get", "brunnel"], "tunnel"]
-      ],
-      "layout": { "line-join": "round" },
+      "filter": ["all", ["==", ["get", "subclass"], "funicular"], ["==", ["get", "brunnel"], "tunnel"]],
+      "layout": {
+        "line-join": "round"
+      },
       "minzoom": 12,
       "paint": {
         "line-color": "#a06a2c",
@@ -268,11 +305,10 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all",
-        ["==", ["get", "subclass"], "monorail"],
-        ["!=", ["get", "brunnel"], "tunnel"]
-      ],
-      "layout": { "line-join": "round" },
+      "filter": ["all", ["==", ["get", "subclass"], "monorail"], ["!=", ["get", "brunnel"], "tunnel"]],
+      "layout": {
+        "line-join": "round"
+      },
       "minzoom": 12,
       "paint": {
         "line-color": "#1a8a8a",
@@ -284,11 +320,10 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all",
-        ["==", ["get", "subclass"], "monorail"],
-        ["==", ["get", "brunnel"], "tunnel"]
-      ],
-      "layout": { "line-join": "round" },
+      "filter": ["all", ["==", ["get", "subclass"], "monorail"], ["==", ["get", "brunnel"], "tunnel"]],
+      "layout": {
+        "line-join": "round"
+      },
       "minzoom": 12,
       "paint": {
         "line-color": "#1a8a8a",
@@ -331,6 +366,106 @@
       "layout": {
         "icon-image": "drinking-water",
         "icon-size": ["interpolate", ["linear"], ["zoom"], 15, 0.6, 18, 1],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "transit-bus",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": ["all",
+        ["==", ["get", "subclass"], "bus_stop"],
+        ["any", ["==", ["get", "agg_stop"], 1], ["!", ["has", "agg_stop"]]]
+      ],
+      "minzoom": 15,
+      "layout": {
+        "icon-image": "transit-bus",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 15, 0.5, 18, 0.9],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "transit-tram",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": ["all",
+        ["==", ["get", "subclass"], "tram_stop"],
+        ["any", ["==", ["get", "agg_stop"], 1], ["!", ["has", "agg_stop"]]]
+      ],
+      "minzoom": 14,
+      "layout": {
+        "icon-image": "transit-tram",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.5, 18, 0.9],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "transit-subway",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": ["all",
+        ["match", ["get", "subclass"], ["subway_entrance", "subway"], true, false],
+        ["any", ["==", ["get", "agg_stop"], 1], ["!", ["has", "agg_stop"]]]
+      ],
+      "minzoom": 13,
+      "layout": {
+        "icon-image": "transit-subway",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.5, 18, 0.9],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "transit-rail",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": ["match", ["get", "subclass"], ["station", "halt"], true, false],
+      "minzoom": 12,
+      "layout": {
+        "icon-image": "transit-rail",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.5, 18, 0.9],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "transit-ferry",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": ["==", ["get", "subclass"], "ferry_terminal"],
+      "minzoom": 13,
+      "layout": {
+        "icon-image": "transit-ferry",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.5, 18, 0.9],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "transit-funicular",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": ["==", ["get", "subclass"], "funicular"],
+      "minzoom": 13,
+      "layout": {
+        "icon-image": "transit-funicular",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.5, 18, 0.9],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "transit-monorail",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": ["==", ["get", "subclass"], "monorail"],
+      "minzoom": 13,
+      "layout": {
+        "icon-image": "transit-monorail",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.5, 18, 0.9],
         "icon-allow-overlap": true
       }
     },
