@@ -192,6 +192,19 @@
       }
     },
     {
+      "id": "poi-drinking-water",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": ["==", ["get", "class"], "drinking_water"],
+      "minzoom": 15,
+      "layout": {
+        "icon-image": "drinking-water",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 15, 0.6, 18, 1],
+        "icon-allow-overlap": true
+      }
+    },
+    {
       "id": "road-label-major",
       "type": "symbol",
       "source": "openmaptiles",

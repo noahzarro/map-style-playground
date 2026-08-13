@@ -5,6 +5,7 @@
   <title>Map Playground</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     html, body, #map {
       height: 100%;
@@ -26,6 +27,37 @@
     });
 
     map.addControl(new maplibregl.NavigationControl());
+
+    map.on('load', async () => {
+      const size = 32;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Wait for the Font Awesome solid webfont to be ready before drawing.
+      await document.fonts.load(`900 ${size}px "Font Awesome 6 Free"`);
+      await document.fonts.ready;
+
+      // White circle background with a light blue border
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2 - 1.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#9ecbf0';
+      ctx.stroke();
+
+      // Font Awesome "droplet" glyph (fa-solid fa-droplet, unicode f043)
+      ctx.font = `900 ${size * 0.55}px "Font Awesome 6 Free"`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#2f7bd1';
+      ctx.fillText('\uf043', size / 2, size / 2 + 1);
+
+      const imageData = ctx.getImageData(0, 0, size, size);
+      map.addImage('drinking-water', imageData);
+    });
   </script>
 </body>
 </html>
