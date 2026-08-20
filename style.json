@@ -376,12 +376,29 @@
       "source-layer": "poi",
       "filter": ["all",
         ["==", ["get", "subclass"], "bus_stop"],
-        ["any", ["==", ["get", "agg_stop"], 1], ["!", ["has", "agg_stop"]]]
+        ["!", ["has", "agg_stop"]]
       ],
-      "minzoom": 15,
+      "minzoom": 17,
       "layout": {
         "icon-image": "transit-bus",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 15, 0.5, 18, 0.9],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 17, 0.5, 18, 0.9],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "transit-bus-aggregated",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": ["all",
+        ["==", ["get", "subclass"], "bus_stop"],
+        ["==", ["get", "agg_stop"], 1]
+      ],
+      "minzoom": 14,
+      "maxzoom": 17,
+      "layout": {
+        "icon-image": "transit-bus",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.5, 17, 0.9],
         "icon-allow-overlap": true
       }
     },
@@ -390,14 +407,28 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["all",
-        ["==", ["get", "subclass"], "tram_stop"],
-        ["any", ["==", ["get", "agg_stop"], 1], ["!", ["has", "agg_stop"]]]
-      ],
-      "minzoom": 14,
+      "filter": ["==", ["get", "subclass"], "tram_stop"],
+      "minzoom": 17,
       "layout": {
         "icon-image": "transit-tram",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.5, 18, 0.9],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 17, 0.5, 18, 0.9],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "transit-tram-aggregated",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": ["all",
+        ["==", ["get", "subclass"], "tram_stop"],
+        ["==", ["get", "agg_stop"], 1]
+      ],
+      "minzoom": 14,
+      "maxzoom": 17,
+      "layout": {
+        "icon-image": "transit-tram",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.5, 17, 0.9],
         "icon-allow-overlap": true
       }
     },
@@ -408,12 +439,29 @@
       "source-layer": "poi",
       "filter": ["all",
         ["match", ["get", "subclass"], ["subway_entrance", "subway"], true, false],
-        ["any", ["==", ["get", "agg_stop"], 1], ["!", ["has", "agg_stop"]]]
+        ["!", ["has", "agg_stop"]]
       ],
-      "minzoom": 13,
+      "minzoom": 17,
       "layout": {
         "icon-image": "transit-subway",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.5, 18, 0.9],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 17, 0.5, 18, 0.9],
+        "icon-allow-overlap": true
+      }
+    },
+    {
+      "id": "transit-subway-aggregated",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": ["all",
+        ["match", ["get", "subclass"], ["subway_entrance", "subway"], true, false],
+        ["==", ["get", "agg_stop"], 1]
+      ],
+      "minzoom": 14,
+      "maxzoom": 17,
+      "layout": {
+        "icon-image": "transit-subway",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.5, 17, 0.9],
         "icon-allow-overlap": true
       }
     },
