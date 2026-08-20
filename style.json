@@ -21,7 +21,14 @@
       "type": "fill",
       "source": "openmaptiles",
       "source-layer": "landcover",
-      "filter": ["==", ["get", "class"], "wood"],
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "wood"
+      ],
       "paint": {
         "fill-color": "#d3e0c8",
         "fill-opacity": 0.6
@@ -32,7 +39,14 @@
       "type": "fill",
       "source": "openmaptiles",
       "source-layer": "landcover",
-      "filter": ["==", ["get", "class"], "grass"],
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "grass"
+      ],
       "paint": {
         "fill-color": "#dde8c7",
         "fill-opacity": 0.5
@@ -83,14 +97,39 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["match", ["get", "class"], ["minor", "service", "track"], true, false],
+      "filter": [
+        "match",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "minor",
+          "service",
+          "track"
+        ],
+        true,
+        false
+      ],
       "layout": {
         "line-join": "round",
         "line-cap": "round"
       },
       "paint": {
         "line-color": "#e4e0d6",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.3, 18, 3]
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.3,
+          18,
+          3
+        ]
       }
     },
     {
@@ -98,14 +137,38 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["match", ["get", "class"], ["secondary", "tertiary"], true, false],
+      "filter": [
+        "match",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "secondary",
+          "tertiary"
+        ],
+        true,
+        false
+      ],
       "layout": {
         "line-join": "round",
         "line-cap": "round"
       },
       "paint": {
         "line-color": "#d9d4c6",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.3, 18, 5]
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.3,
+          18,
+          5
+        ]
       }
     },
     {
@@ -113,14 +176,38 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["match", ["get", "class"], ["primary", "trunk"], true, false],
+      "filter": [
+        "match",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "primary",
+          "trunk"
+        ],
+        true,
+        false
+      ],
       "layout": {
         "line-join": "round",
         "line-cap": "round"
       },
       "paint": {
         "line-color": "#cfc9b8",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.4, 18, 7]
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.4,
+          18,
+          7
+        ]
       }
     },
     {
@@ -128,14 +215,33 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["==", ["get", "class"], "motorway"],
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "motorway"
+      ],
       "layout": {
         "line-join": "round",
         "line-cap": "round"
       },
       "paint": {
         "line-color": "#c7c0ac",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 18, 9]
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.5,
+          18,
+          9
+        ]
       }
     },
     {
@@ -145,16 +251,57 @@
       "source-layer": "transportation",
       "filter": [
         "all",
-        ["==", ["get", "class"], "rail"],
-        ["match", ["get", "subclass"], ["subway", "light_rail", "tram", "funicular", "monorail"], false, true],
-        ["!=", ["get", "brunnel"], "tunnel"]
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "rail"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "subclass"
+          ],
+          [
+            "subway",
+            "light_rail",
+            "tram",
+            "funicular",
+            "monorail"
+          ],
+          false,
+          true
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
       ],
       "layout": {
         "line-join": "round"
       },
       "paint": {
         "line-color": "#4a4a4a",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 16, 2.5]
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.6,
+          16,
+          2.5
+        ]
       }
     },
     {
@@ -164,9 +311,38 @@
       "source-layer": "transportation",
       "filter": [
         "all",
-        ["==", ["get", "class"], "rail"],
-        ["match", ["get", "subclass"], ["subway", "light_rail", "tram", "funicular", "monorail"], false, true],
-        ["==", ["get", "brunnel"], "tunnel"]
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "rail"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "subclass"
+          ],
+          [
+            "subway",
+            "light_rail",
+            "tram",
+            "funicular",
+            "monorail"
+          ],
+          false,
+          true
+        ],
+        [
+          "==",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
       ],
       "layout": {
         "line-join": "round"
@@ -174,8 +350,23 @@
       "paint": {
         "line-color": "#4a4a4a",
         "line-opacity": 0.45,
-        "line-dasharray": [2, 1.5],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 16, 2.5]
+        "line-dasharray": [
+          2,
+          1.5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.6,
+          16,
+          2.5
+        ]
       }
     },
     {
@@ -185,15 +376,59 @@
       "source-layer": "transportation",
       "filter": [
         "all",
-        ["==", ["get", "class"], "rail"],
-        ["match", ["get", "subclass"], ["subway", "light_rail", "tram", "funicular", "monorail"], false, true],
-        ["!=", ["get", "brunnel"], "tunnel"]
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "rail"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "subclass"
+          ],
+          [
+            "subway",
+            "light_rail",
+            "tram",
+            "funicular",
+            "monorail"
+          ],
+          false,
+          true
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
       ],
       "minzoom": 13,
       "paint": {
         "line-color": "#4a4a4a",
-        "line-dasharray": [0.3, 3],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 13, 3, 18, 9]
+        "line-dasharray": [
+          0.3,
+          3
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          3,
+          18,
+          9
+        ]
       }
     },
     {
@@ -201,14 +436,44 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all", ["==", ["get", "subclass"], "subway"], ["!=", ["get", "brunnel"], "tunnel"]],
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "subclass"
+          ],
+          "subway"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
       "layout": {
         "line-join": "round"
       },
       "minzoom": 11,
       "paint": {
         "line-color": "#8b5fbf",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.6, 16, 2.5]
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0.6,
+          16,
+          2.5
+        ]
       }
     },
     {
@@ -216,7 +481,25 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all", ["==", ["get", "subclass"], "subway"], ["==", ["get", "brunnel"], "tunnel"]],
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "subclass"
+          ],
+          "subway"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
       "layout": {
         "line-join": "round"
       },
@@ -224,8 +507,23 @@
       "paint": {
         "line-color": "#8b5fbf",
         "line-opacity": 0.45,
-        "line-dasharray": [2, 1.5],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.6, 16, 2.5]
+        "line-dasharray": [
+          2,
+          1.5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0.6,
+          16,
+          2.5
+        ]
       }
     },
     {
@@ -235,8 +533,27 @@
       "source-layer": "transportation",
       "filter": [
         "all",
-        ["match", ["get", "subclass"], ["tram", "light_rail"], true, false],
-        ["!=", ["get", "brunnel"], "tunnel"]
+        [
+          "match",
+          [
+            "get",
+            "subclass"
+          ],
+          [
+            "tram",
+            "light_rail"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
       ],
       "layout": {
         "line-join": "round"
@@ -244,7 +561,19 @@
       "minzoom": 12,
       "paint": {
         "line-color": "#c0507a",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 2]
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.6,
+          16,
+          2
+        ]
       }
     },
     {
@@ -254,8 +583,27 @@
       "source-layer": "transportation",
       "filter": [
         "all",
-        ["match", ["get", "subclass"], ["tram", "light_rail"], true, false],
-        ["==", ["get", "brunnel"], "tunnel"]
+        [
+          "match",
+          [
+            "get",
+            "subclass"
+          ],
+          [
+            "tram",
+            "light_rail"
+          ],
+          true,
+          false
+        ],
+        [
+          "==",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
       ],
       "layout": {
         "line-join": "round"
@@ -264,8 +612,23 @@
       "paint": {
         "line-color": "#c0507a",
         "line-opacity": 0.45,
-        "line-dasharray": [2, 1.5],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 2]
+        "line-dasharray": [
+          2,
+          1.5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.6,
+          16,
+          2
+        ]
       }
     },
     {
@@ -273,14 +636,44 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all", ["==", ["get", "subclass"], "funicular"], ["!=", ["get", "brunnel"], "tunnel"]],
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "subclass"
+          ],
+          "funicular"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
       "layout": {
         "line-join": "round"
       },
       "minzoom": 12,
       "paint": {
         "line-color": "#a06a2c",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 2]
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.6,
+          16,
+          2
+        ]
       }
     },
     {
@@ -288,7 +681,25 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all", ["==", ["get", "subclass"], "funicular"], ["==", ["get", "brunnel"], "tunnel"]],
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "subclass"
+          ],
+          "funicular"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
       "layout": {
         "line-join": "round"
       },
@@ -296,8 +707,23 @@
       "paint": {
         "line-color": "#a06a2c",
         "line-opacity": 0.45,
-        "line-dasharray": [2, 1.5],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 2]
+        "line-dasharray": [
+          2,
+          1.5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.6,
+          16,
+          2
+        ]
       }
     },
     {
@@ -305,14 +731,44 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all", ["==", ["get", "subclass"], "monorail"], ["!=", ["get", "brunnel"], "tunnel"]],
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "subclass"
+          ],
+          "monorail"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
       "layout": {
         "line-join": "round"
       },
       "minzoom": 12,
       "paint": {
         "line-color": "#1a8a8a",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 2]
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.6,
+          16,
+          2
+        ]
       }
     },
     {
@@ -320,7 +776,25 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["all", ["==", ["get", "subclass"], "monorail"], ["==", ["get", "brunnel"], "tunnel"]],
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "subclass"
+          ],
+          "monorail"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "brunnel"
+          ],
+          "tunnel"
+        ]
+      ],
       "layout": {
         "line-join": "round"
       },
@@ -328,8 +802,23 @@
       "paint": {
         "line-color": "#1a8a8a",
         "line-opacity": 0.45,
-        "line-dasharray": [2, 1.5],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 2]
+        "line-dasharray": [
+          2,
+          1.5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.6,
+          16,
+          2
+        ]
       }
     },
     {
@@ -337,7 +826,14 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["==", ["get", "subclass"], "platform"],
+      "filter": [
+        "==",
+        [
+          "get",
+          "subclass"
+        ],
+        "platform"
+      ],
       "minzoom": 15,
       "paint": {
         "line-color": "#8a8a8a",
@@ -349,10 +845,20 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "boundary",
-      "filter": ["<=", ["get", "admin_level"], 4],
+      "filter": [
+        "<=",
+        [
+          "get",
+          "admin_level"
+        ],
+        4
+      ],
       "paint": {
         "line-color": "#9a8f78",
-        "line-dasharray": [2, 1],
+        "line-dasharray": [
+          2,
+          1
+        ],
         "line-width": 1
       }
     },
@@ -361,11 +867,30 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["==", ["get", "class"], "drinking_water"],
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "drinking_water"
+      ],
       "minzoom": 15,
       "layout": {
         "icon-image": "drinking-water",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 15, 0.6, 18, 1],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0.6,
+          18,
+          1
+        ],
         "icon-allow-overlap": true
       }
     },
@@ -374,14 +899,30 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["all",
-        ["==", ["get", "subclass"], "bus_stop"],
-        ["!", ["has", "agg_stop"]]
+      "filter": [
+        "==",
+        [
+          "get",
+          "subclass"
+        ],
+        "bus_stop"
       ],
       "minzoom": 17,
       "layout": {
         "icon-image": "transit-bus",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 17, 0.5, 18, 0.9],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0.9,
+          20,
+          1.2
+        ],
         "icon-allow-overlap": true
       }
     },
@@ -390,15 +931,42 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["all",
-        ["==", ["get", "subclass"], "bus_stop"],
-        ["==", ["get", "agg_stop"], 1]
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "subclass"
+          ],
+          "bus_stop"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "agg_stop"
+          ],
+          1
+        ]
       ],
       "minzoom": 14,
       "maxzoom": 17,
       "layout": {
         "icon-image": "transit-bus",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.5, 17, 0.9],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.5,
+          17,
+          0.9
+        ],
         "icon-allow-overlap": true
       }
     },
@@ -407,11 +975,30 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["==", ["get", "subclass"], "tram_stop"],
+      "filter": [
+        "==",
+        [
+          "get",
+          "subclass"
+        ],
+        "tram_stop"
+      ],
       "minzoom": 17,
       "layout": {
         "icon-image": "transit-tram",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 17, 0.5, 18, 0.9],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0.9,
+          20,
+          1.2
+        ],
         "icon-allow-overlap": true
       }
     },
@@ -420,15 +1007,42 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["all",
-        ["==", ["get", "subclass"], "tram_stop"],
-        ["==", ["get", "agg_stop"], 1]
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "subclass"
+          ],
+          "tram_stop"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "agg_stop"
+          ],
+          1
+        ]
       ],
       "minzoom": 14,
       "maxzoom": 17,
       "layout": {
         "icon-image": "transit-tram",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.5, 17, 0.9],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.5,
+          17,
+          0.9
+        ],
         "icon-allow-overlap": true
       }
     },
@@ -437,14 +1051,35 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["all",
-        ["match", ["get", "subclass"], ["subway_entrance", "subway"], true, false],
-        ["!", ["has", "agg_stop"]]
-      ],
+      "filter": [
+          "match",
+          [
+            "get",
+            "subclass"
+          ],
+          [
+            "subway_entrance",
+            "subway"
+          ],
+          true,
+          false
+        ],
       "minzoom": 17,
       "layout": {
         "icon-image": "transit-subway",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 17, 0.5, 18, 0.9],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0.9,
+          20,
+          1.2
+        ],
         "icon-allow-overlap": true
       }
     },
@@ -453,15 +1088,47 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["all",
-        ["match", ["get", "subclass"], ["subway_entrance", "subway"], true, false],
-        ["==", ["get", "agg_stop"], 1]
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "subclass"
+          ],
+          [
+            "subway_entrance",
+            "subway"
+          ],
+          true,
+          false
+        ],
+        [
+          "==",
+          [
+            "get",
+            "agg_stop"
+          ],
+          1
+        ]
       ],
       "minzoom": 14,
       "maxzoom": 17,
       "layout": {
         "icon-image": "transit-subway",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.5, 17, 0.9],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.5,
+          17,
+          0.9
+        ],
         "icon-allow-overlap": true
       }
     },
@@ -470,11 +1137,35 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["match", ["get", "subclass"], ["station", "halt"], true, false],
+      "filter": [
+        "match",
+        [
+          "get",
+          "subclass"
+        ],
+        [
+          "station",
+          "halt"
+        ],
+        true,
+        false
+      ],
       "minzoom": 12,
       "layout": {
         "icon-image": "transit-rail",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.5, 18, 0.9],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          18,
+          0.9
+        ],
         "icon-allow-overlap": true
       }
     },
@@ -483,11 +1174,30 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["==", ["get", "subclass"], "ferry_terminal"],
+      "filter": [
+        "==",
+        [
+          "get",
+          "subclass"
+        ],
+        "ferry_terminal"
+      ],
       "minzoom": 13,
       "layout": {
         "icon-image": "transit-ferry",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.5, 18, 0.9],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          18,
+          0.9
+        ],
         "icon-allow-overlap": true
       }
     },
@@ -496,11 +1206,30 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["==", ["get", "subclass"], "funicular"],
+      "filter": [
+        "==",
+        [
+          "get",
+          "subclass"
+        ],
+        "funicular"
+      ],
       "minzoom": 13,
       "layout": {
         "icon-image": "transit-funicular",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.5, 18, 0.9],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          18,
+          0.9
+        ],
         "icon-allow-overlap": true
       }
     },
@@ -509,11 +1238,30 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "poi",
-      "filter": ["==", ["get", "subclass"], "monorail"],
+      "filter": [
+        "==",
+        [
+          "get",
+          "subclass"
+        ],
+        "monorail"
+      ],
       "minzoom": 13,
       "layout": {
         "icon-image": "transit-monorail",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.5, 18, 0.9],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          18,
+          0.9
+        ],
         "icon-allow-overlap": true
       }
     },
@@ -522,11 +1270,37 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "transportation_name",
-      "filter": ["match", ["get", "class"], ["motorway", "primary", "secondary", "trunk"], true, false],
+      "filter": [
+        "match",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "motorway",
+          "primary",
+          "secondary",
+          "trunk"
+        ],
+        true,
+        false
+      ],
       "layout": {
         "symbol-placement": "line",
-        "text-field": ["coalesce", ["get", "name_en"], ["get", "name"]],
-        "text-font": ["Noto Sans Regular"],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
         "text-size": 12
       },
       "paint": {
@@ -540,12 +1314,43 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "place",
-      "filter": ["==", ["get", "class"], "city"],
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "city"
+      ],
       "minzoom": 3,
       "layout": {
-        "text-field": ["coalesce", ["get", "name_en"], ["get", "name"]],
-        "text-font": ["Noto Sans Bold"],
-        "text-size": ["interpolate", ["linear"], ["zoom"], 4, 11, 10, 16]
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          11,
+          10,
+          16
+        ]
       },
       "paint": {
         "text-color": "#2e2a20",
@@ -558,12 +1363,48 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "place",
-      "filter": ["match", ["get", "class"], ["town", "village"], true, false],
+      "filter": [
+        "match",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "town",
+          "village"
+        ],
+        true,
+        false
+      ],
       "minzoom": 8,
       "layout": {
-        "text-field": ["coalesce", ["get", "name_en"], ["get", "name"]],
-        "text-font": ["Noto Sans Regular"],
-        "text-size": ["interpolate", ["linear"], ["zoom"], 8, 10, 12, 14]
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          10,
+          12,
+          14
+        ]
       },
       "paint": {
         "text-color": "#4a4436",
