@@ -863,38 +863,6 @@
       }
     },
     {
-      "id": "poi-drinking-water",
-      "type": "symbol",
-      "source": "openmaptiles",
-      "source-layer": "poi",
-      "filter": [
-        "==",
-        [
-          "get",
-          "class"
-        ],
-        "drinking_water"
-      ],
-      "minzoom": 15,
-      "layout": {
-        "icon-image": "drinking-water",
-        "icon-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          15,
-          0.6,
-          18,
-          1
-        ],
-        "icon-allow-overlap": true
-      }
-    },
-    {
       "id": "transit-bus",
       "type": "symbol",
       "source": "openmaptiles",
@@ -923,7 +891,33 @@
           20,
           1.2
         ],
-        "icon-allow-overlap": true
+        "icon-allow-overlap": true,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2e2a20",
+        "text-halo-color": "#f5f2ea",
+        "text-halo-width": 1
       }
     },
     {
@@ -967,7 +961,33 @@
           17,
           0.9
         ],
-        "icon-allow-overlap": true
+        "icon-allow-overlap": true,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2e2a20",
+        "text-halo-color": "#f5f2ea",
+        "text-halo-width": 1
       }
     },
     {
@@ -999,7 +1019,33 @@
           20,
           1.2
         ],
-        "icon-allow-overlap": true
+        "icon-allow-overlap": true,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2e2a20",
+        "text-halo-color": "#f5f2ea",
+        "text-halo-width": 1
       }
     },
     {
@@ -1043,7 +1089,33 @@
           17,
           0.9
         ],
-        "icon-allow-overlap": true
+        "icon-allow-overlap": true,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2e2a20",
+        "text-halo-color": "#f5f2ea",
+        "text-halo-width": 1
       }
     },
     {
@@ -1052,18 +1124,18 @@
       "source": "openmaptiles",
       "source-layer": "poi",
       "filter": [
-          "match",
-          [
-            "get",
-            "subclass"
-          ],
-          [
-            "subway_entrance",
-            "subway"
-          ],
-          true,
-          false
+        "match",
+        [
+          "get",
+          "subclass"
         ],
+        [
+          "subway_entrance",
+          "subway"
+        ],
+        true,
+        false
+      ],
       "minzoom": 17,
       "layout": {
         "icon-image": "transit-subway",
@@ -1080,7 +1152,33 @@
           20,
           1.2
         ],
-        "icon-allow-overlap": true
+        "icon-allow-overlap": true,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2e2a20",
+        "text-halo-color": "#f5f2ea",
+        "text-halo-width": 1
       }
     },
     {
@@ -1129,7 +1227,33 @@
           17,
           0.9
         ],
-        "icon-allow-overlap": true
+        "icon-allow-overlap": true,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2e2a20",
+        "text-halo-color": "#f5f2ea",
+        "text-halo-width": 1
       }
     },
     {
@@ -1166,7 +1290,33 @@
           18,
           0.9
         ],
-        "icon-allow-overlap": true
+        "icon-allow-overlap": true,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2e2a20",
+        "text-halo-color": "#f5f2ea",
+        "text-halo-width": 1
       }
     },
     {
@@ -1198,7 +1348,33 @@
           18,
           0.9
         ],
-        "icon-allow-overlap": true
+        "icon-allow-overlap": true,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2e2a20",
+        "text-halo-color": "#f5f2ea",
+        "text-halo-width": 1
       }
     },
     {
@@ -1230,7 +1406,33 @@
           18,
           0.9
         ],
-        "icon-allow-overlap": true
+        "icon-allow-overlap": true,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2e2a20",
+        "text-halo-color": "#f5f2ea",
+        "text-halo-width": 1
       }
     },
     {
@@ -1262,7 +1464,33 @@
           18,
           0.9
         ],
-        "icon-allow-overlap": true
+        "icon-allow-overlap": true,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2e2a20",
+        "text-halo-color": "#f5f2ea",
+        "text-halo-width": 1
       }
     },
     {
@@ -1356,6 +1584,38 @@
         "text-color": "#2e2a20",
         "text-halo-color": "#f5f2ea",
         "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "poi-drinking-water",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "poi",
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "drinking_water"
+      ],
+      "minzoom": 15,
+      "layout": {
+        "icon-image": "drinking-water",
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0.6,
+          18,
+          1
+        ],
+        "icon-allow-overlap": true
       }
     },
     {
