@@ -8,7 +8,7 @@
     }
   },
   "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-  "sprite": "sprite",
+  "sprite": "https://raw.githubusercontent.com/noahzarro/map-style-playground/refs/heads/main/sprite",
   "layers": [
     {
       "id": "background",
