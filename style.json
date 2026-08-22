@@ -8,6 +8,7 @@
     }
   },
   "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "sprite": "sprite",
   "layers": [
     {
       "id": "background",
@@ -1613,7 +1614,7 @@
           15,
           0.6,
           18,
-          1
+          1.0
         ],
         "icon-allow-overlap": true
       }
